@@ -1,0 +1,15 @@
+name: Check Session Status
+
+on:
+  schedule:
+    - cron: '* * * * *'
+  workflow_dispatch:
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch WhatsApp Session Status
+        run: |
+          curl -fsS "https://wbm-webix.onrender.com/api/sessions/f1f4686a-db23-4502-8cac-20f66432c5cd" \
+            -H "X-Api-Key: ${{ secrets.WBM_API_KEY }}" || true

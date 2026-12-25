@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Render Health Endpoint
-        run: curl -fsS https://wbm-e1qq.onrender.com/api/health || true
+        run: curl -fsS https://wbm-webix.onrender.com/api/health || true
